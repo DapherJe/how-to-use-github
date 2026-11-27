@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHEM 111L | Group Lab Portfolio</title>
+
+    <!-- Google Fonts for clean scientific & engineering typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #0f2942;
+            --primary-light: #1a436b;
+            --accent: #147a85;
+            --accent-bright: #4fd1c5;
+            --bg-main: #f4f7fb;
+            --bg-card: #ffffff;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --shadow-sm: 0 2px 8px rgba(15, 41, 66, 0.05);
+            --shadow-md: 0 10px 25px rgba(15, 41, 66, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-main);
+            color: var(--text-dark);
+            line-height: 1.7;
+        }
+
+        h1, h2, h3, h4, .brand {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        /* NAVIGATION */
+        nav {
+            background: rgba(15, 41, 66, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 16px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .brand {
+            color: white;
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .brand span {
+            background: var(--accent-bright);
+            color: var(--primary);
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 99px;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .nav-links a {
+            color: #e2e8f0;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--accent-bright);
+        }
+
+        /* HERO SECTION */
+        header {
+            background: radial-gradient(circle at top right, #1b7e8a 0%, #0f2942 65%);
+            color: white;
+            text-align: center;
+            padding: 110px 20px 100px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .badge-uni {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 6px 16px;
+            border-radius: 99px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            color: var(--accent-bright);
+        }
+
+        header h1 {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 18px;
+            letter-spacing: -0.5px;
+        }
+
+        header p {
+            font-size: 17px;
+            color: #cbd5e1;
+            max-width: 600px;
+            margin: 0 auto 6px;
+        }
+
+        .hero-actions {
+            margin-top: 32px;
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .hero-button {
+            padding: 13px 28px;
+            background: var(--accent-bright);
+            color: var(--primary);
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 15px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .hero-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(79, 209, 197, 0.35);
+        }
+
+        .hero-button.secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        .hero-button.secondary:hover {
+            background: rgba(255, 255, 255, 0.18);
+            box-shadow: none;
+        }
+
+        /* GENERAL SECTIONS */
+        section {
+            padding: 75px 10%;
+            max-width: 1320px;
+            margin: 0 auto;
+            scroll-margin-top: 70px;
+        }
+
+        .section-header {
+            margin-bottom: 36px;
+        }
+
+        .section-title {
+            color: var(--primary);
+            font-size: 30px;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 16px;
+        }
+
+        /* CARDS */
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 22px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            padding: 26px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .card h3 {
+            color: var(--accent);
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        /* GROUP MEMBERS */
+        .member {
+            text-align: center;
+        }
+
+        .avatar-wrapper {
+            width: 105px;
+            height: 105px;
+            margin: 0 auto 14px;
+            border-radius: 50%;
+            padding: 3px;
+            background: linear-gradient(135deg, var(--accent-bright), var(--accent));
+        }
+
+        .member img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #e2e8f0;
+            display: block;
+        }
+
+        .role-tag {
+            display: inline-block;
+            background: #e6f4f2;
+            color: var(--accent);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 99px;
+            margin-top: 4px;
+        }
+
+        /* EXPERIMENT TABS */
+        .tab-bar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 12px 22px;
+            border: 1px solid var(--border);
+            background: white;
+            color: var(--text-dark);
+            border-radius: 10px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            box-shadow: 0 4px 12px rgba(15, 41, 66, 0.2);
+        }
+
+        /* EXPERIMENTS */
+        .experiment {
+            display: none;
+            background: white;
+            padding: 36px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-md);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .experiment.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .exp-header {
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 20px;
+            margin-bottom: 24px;
+        }
+
+        .exp-meta {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .exp-meta span {
+            background: #f1f5f9;
+            padding: 5px 12px;
+            border-radius: 6px;
+        }
+
+        .experiment h3 {
+            color: var(--primary);
+            font-size: 24px;
+        }
+
+        .experiment h4 {
+            margin-top: 26px;
+            margin-bottom: 10px;
+            color: var(--accent);
+            font-size: 17px;
+        }
+
+        .experiment h5 {
+            margin-top: 16px;
+            margin-bottom: 6px;
+            color: var(--primary);
+            font-size: 15px;
+        }
+
+        .experiment ul,
+        .experiment ol {
+            margin-left: 22px;
+        }
+
+        .experiment li {
+            margin-bottom: 6px;
+        }
+
+        /* MATERIALS PILLS */
+        .materials-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .material-tag {
+            background: #f1f5f9;
+            border: 1px solid var(--border);
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        /* DATA TABLE */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+            margin-bottom: 16px;
+            font-size: 14px;
+        }
+
+        .data-table th, .data-table td {
+            border: 1px solid var(--border);
+            padding: 11px 14px;
+            text-align: left;
+        }
+
+        .data-table th {
+            background: #f8fafc;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .photo-frame {
+            margin-top: 14px;
+            background: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            border-radius: 10px;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .photo {
+            width: 100%;
+            max-height: 340px;
+            object-fit: cover;
+            border-radius: 8px;
+            display: block;
+        }
+
+        .caption {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 8px;
+            font-style: italic;
+        }
+
+        /* REFLECTION GRID */
+        .reflection-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .reflection {
+            background: white;
+            border: 1px solid var(--border);
+            border-left: 5px solid var(--accent);
+            padding: 24px;
+            border-radius: 10px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .reflection h3 {
+            color: var(--primary);
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 40px;
+        }
+
+        footer p {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        /* MOBILE & PRINT */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 12px;
+                padding: 14px 5%;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 14px;
+            }
+
+            section {
+                padding: 50px 6%;
+            }
+
+            .experiment {
+                padding: 22px;
+            }
+        }
+
+        @media print {
+            nav, .tab-bar, .hero-actions { display: none; }
+            .experiment { display: block !important; box-shadow: none; margin-bottom: 30px; page-break-inside: avoid; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="brand">CHEM 111L <span>BS CpE</span></div>
+
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">Group</a>
+            <a href="#experiments">Experiments</a>
+            <a href="#activities">Activities</a>
+            <a href="#reflection">Reflection</a>
+            <a href="#references">References</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header id="home">
+        <div class="badge-uni">SOUTHERN LEYTE STATE UNIVERSITY</div>
+
+        <h1>CHEMISTRY LABORATORY<br>PORTFOLIO</h1>
+
+        <p>CHEM 111L — Chemistry for Engineers Laboratory</p>
+        <p>Group [Number] | Bachelor of Science in Computer Engineering</p>
+
+        <div class="hero-actions">
+            <a href="#experiments" class="hero-button">View Lab Experiments</a>
+            <a href="#activities" class="hero-button secondary">Take-Home Activities</a>
+        </div>
+    </header>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <div class="section-header">
+            <h2 class="section-title">About Our Group</h2>
+            <p class="subtitle">Meet the Computer Engineering students behind this laboratory portfolio.</p>
+        </div>
+
+        <div class="card-container">
+            <div class="card member">
+                <div class="avatar-wrapper">
+                    <img src="member1.jpg" alt="Member 1" onerror="this.src='https://ui-avatars.com/api/?name=Member+1&background=0f2942&color=4fd1c5&size=150'">
+                </div>
+                <h3>[Member 1]</h3>
+                <span class="role-tag">Group Leader</span>
+            </div>
+
+            <div class="card member">
+                <div class="avatar-wrapper">
+                    <img src="member2.jpg" alt="Member 2" onerror="this.src='https://ui-avatars.com/api/?name=Member+2&background=0f2942&color=4fd1c5&size=150'">
+                </div>
+                <h3>[Member 2]</h3>
+                <span class="role-tag">Lead Researcher</span>
+            </div>
+
+            <div class="card member">
+                <div class="avatar-wrapper">
+                    <img src="member3.jpg" alt="Member 3" onerror="this.src='https://ui-avatars.com/api/?name=Member+3&background=0f2942&color=4fd1c5&size=150'">
+                </div>
+                <h3>[Member 3]</h3>
+                <span class="role-tag">Documentation</span>
+            </div>
+
+            <div class="card member">
+                <div class="avatar-wrapper">
+                    <img src="member4.jpg" alt="Member 4" onerror="this.src='https://ui-avatars.com/api/?name=Member+4&background=0f2942&color=4fd1c5&size=150'">
+                </div>
+                <h3>[Member 4]</h3>
+                <span class="role-tag">Lab Assistant</span>
+            </div>
+
+            <div class="card member">
+                <div class="avatar-wrapper">
+                    <img src="member5.jpg" alt="Member 5" onerror="this.src='https://ui-avatars.com/api/?name=Member+5&background=0f2942&color=4fd1c5&size=150'">
+                </div>
+                <h3>[Member 5]</h3>
+                <span class="role-tag">Presenter</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERIMENTS -->
+    <section id="experiments">
+        <div class="section-header">
+            <h2 class="section-title">Laboratory Experiments</h2>
+            <p class="subtitle">Select a tab below to inspect each experiment's procedures, data tables, and analysis.</p>
+        </div>
+
+        <!-- INTERACTIVE TABS -->
+        <div class="tab-bar">
+            <button class="tab-btn active" onclick="openExp(event, 'exp1')">Exp 1: Water &amp; Its Properties</button>
+            <button class="tab-btn" onclick="openExp(event, 'exp2')">Exp 2: Purification of Water</button>
+            <button class="tab-btn" onclick="openExp(event, 'exp3')">Exp 3: Physicochemical Properties</button>
+        </div>
+
+        <!-- EXPERIMENT 1: ACTIVITY 2 (WATER AND ITS PROPERTIES) -->
+        <div id="exp1" class="experiment active">
+            <div class="exp-header">
+                <h3>Experiment 1: Water and Its Properties (Activity 2)</h3>
+                <div class="exp-meta">
+                    <span><b>Topic:</b> The Chemistry of Water</span>
+                    <span><b>Date Performed:</b> [Date]</span>
+                </div>
+                <p style="margin-top: 12px;"><b>Outcomes:</b> Identify and explain the various properties of water and comprehend phenomena associated with water's properties.</p>
+            </div>
+
+            <h4>The Science Behind It</h4>
+            <p>Water is tasteless, colorless, and odorless, acting as a universal solvent because it dissolves more solutes than other common liquids[cite: 9]. Solute dissolution rates vary by substance and temperature, layered solutions separate by density differences, and boiling water reveals thermal behavior and potential hardness/scaling effects[cite: 10, 11].</p>
+
+            <h4>Materials Used</h4>
+            <div class="materials-list">
+                <span class="material-tag">4 × 250 mL Beakers</span>
+                <span class="material-tag">2 × 100 mL Graduated Cylinders</span>
+                <span class="material-tag">2 Stirring Rods</span>
+                <span class="material-tag">1 Thermometer</span>
+                <span class="material-tag">1 Wire Gauze</span>
+                <span class="material-tag">1 Bunsen Burner</span>
+                <span class="material-tag">Salt</span>
+                <span class="material-tag">Sugar</span>
+                <span class="material-tag">Food Coloring (3 colors)</span>
+                <span class="material-tag">Disposable Teaspoon</span>
+            </div>
+
+            <h4>Procedures</h4>
+            <h5>A. Water as a Universal Solvent</h5>
+            <ol>
+                <li>Pour 100 mL of water into a beaker, mix in 1 teaspoon of salt, stir well until dissolved, and record the dissolution time[cite: 9, 10].</li>
+                <li>Repeat the salt dissolution steps twice more and record each trial[cite: 10].</li>
+                <li>Repeat the same procedure using sugar instead of salt, and observe/record the physical appearance of both solids before dissolving[cite: 10].</li>
+            </ol>
+
+            <h5>B. Water and Changes in Density</h5>
+            <ol>
+                <li>Dissolve 3 teaspoons of sugar in 100 mL water with a small amount of food coloring (Solution 1), then slowly add 15 mL into a graduated cylinder[cite: 10].</li>
+                <li>Prepare Solution 2 (2 teaspoons sugar + 100 mL water + food coloring) and slowly layer 15 mL onto Solution 1 without disturbing it[cite: 10].</li>
+                <li>Prepare Solution 3 (1 teaspoon sugar + 100 mL water + food coloring; heat gently off the flame if needed to dissolve) and slowly layer 15 mL, followed by slowly adding water on top while recording observations[cite: 10].</li>
+            </ol>
+
+            <h5>C. Water and Changes in Solubility</h5>
+            <ol>
+                <li>Pour 50 mL tap water into a beaker, dissolve 2 teaspoons of salt, record dissolution time, and repeat once more[cite: 10].</li>
+                <li>Heat water to 50 °C and repeat the 50 mL + 2 teaspoons salt dissolution trials using warm water[cite: 10].</li>
+            </ol>
+
+            <h5>D. Water Hardness</h5>
+            <ol>
+                <li>Add 100 mL water to a beaker, heat to boiling using a Bunsen burner, measure boiling temperature, and boil for 3–5 minutes[cite: 10].</li>
+                <li>Record water appearance before and after boiling, cool for 2 minutes, and immediately wash the beaker to avoid scaling[cite: 11].</li>
+            </ol>
+
+            <h4>Experiment Documentation</h4>
+            <div class="photo-frame">
+                <img src="experiment1.jpg" class="photo" alt="Experiment 1 setup">
+                <p class="caption">Figure 1.1: Dissolution, density layering, solubility, and boiling setup.</p>
+            </div>
+
+            <h4>Key Results &amp; Data</h4>
+            <h5>Water as a Universal Solvent</h5>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Mixture</th>
+                        <th>Trial 1 Time (s)</th>
+                        <th>Trial 2 Time (s)</th>
+                        <th>Trial 3 Time (s)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Water + Sugar</td>
+                        <td>[Time 1]</td>
+                        <td>[Time 2]</td>
+                        <td>[Time 3]</td>
+                    </tr>
+                    <tr>
+                        <td>Water + Salt</td>
+                        <td>[Time 1]</td>
+                        <td>[Time 2]</td>
+                        <td>[Time 3]</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h5>Water and Changes in Solubility</h5>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Condition</th>
+                        <th>Trial 1 Time (s)</th>
+                        <th>Trial 2 Time (s)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Tap water + salt</td>
+                        <td>[Time 1]</td>
+                        <td>[Time 2]</td>
+                    </tr>
+                    <tr>
+                        <td>Warm water (50 °C) + salt</td>
+                        <td>[Time 1]</td>
+                        <td>[Time 2]</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h5>Water Hardness</h5>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Test</th>
+                        <th>Temperature (°C)</th>
+                        <th>Appearance Before / After Boiling</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Boiling of Water (3–5 min)</td>
+                        <td>[Temp °C]</td>
+                        <td>[Before / After observations]</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4>Analysis &amp; Conclusions</h4>
+            <p><b>Density &amp; Solvency Analysis:</b> [Explain why sugar vs. salt dissolved at different rates, how layering occurred from highest to lowest sugar concentration/density, and what affected results.]</p>
+            <p><b>Solubility &amp; Hardness Analysis:</b> [Explain temperature's effect on dissolution time and any residue/scaling observed after boiling.]</p>
+            <p><b>Conclusion:</b> [Summarize key insights on water's properties and phenomena.]</p>
+        </div>
+
+        <!-- EXPERIMENT 2: ACTIVITY 3 (PURIFICATION OF WATER) -->
+        <div id="exp2" class="experiment">
+            <div class="exp-header">
+                <h3>Experiment 2: Purification of Water (Activity 3)</h3>
+                <div class="exp-meta">
+                    <span><b>Topic:</b> Purification of Water</span>
+                    <span><b>Date Performed:</b> [Date]</span>
+                </div>
+                <p style="margin-top: 12px;"><b>Outcomes:</b> Identify different water purification methods and design/demonstrate a series of purification steps to treat unclean water.</p>
+            </div>
+
+            <h4>The Science Behind It</h4>
+            <p>Climate change, drought, population growth, industrialization, and pollution threaten drinking water availability and safety[cite: 14, 19]. Combining physical separation methods—sedimentation, filtration, evaporation, and condensation—helps remove suspended solids and purify water samples[cite: 15, 16].</p>
+
+            <h4>Materials Used</h4>
+            <div class="materials-list">
+                <span class="material-tag">4 × 250 mL Beakers</span>
+                <span class="material-tag">2 × 100 mL Graduated Cylinders</span>
+                <span class="material-tag">2 Stirring Rods</span>
+                <span class="material-tag">1 Funnel</span>
+                <span class="material-tag">1 Wire Gauze</span>
+                <span class="material-tag">1 Bunsen Burner</span>
+                <span class="material-tag">1 Tripod</span>
+                <span class="material-tag">1 Clay Triangle</span>
+                <span class="material-tag">10 g Dirt/Soil</span>
+                <span class="material-tag">Salt</span>
+                <span class="material-tag">Cotton</span>
+                <span class="material-tag">Plastic Bag</span>
+                <span class="material-tag">Ice</span>
+            </div>
+
+            <h4>Procedures</h4>
+            <ol>
+                <li><b>Sedimentation:</b> Mix 3 g dirt in 100 mL water, leave undisturbed for 10 minutes, decant top liquid into another beaker, and record observations before and after separation[cite: 15].</li>
+                <li><b>Filtration:</b> Mix 3 g dirt in 100 mL water, dampen a funnel, line with cotton over a clay triangle and beaker, pour slowly, replace cotton if full capacity is reached, and record clarity and number of passes needed for clear appearance[cite: 15].</li>
+                <li><b>Evaporation:</b> Dissolve 2 g salt in 50 mL tap water in a beaker, evaporate completely with a Bunsen burner, and record what remains[cite: 15].</li>
+                <li><b>Condensation:</b> Place equal amounts of ice in two beakers (encase one in a plastic bag), leave on the workstation for 5 minutes, and compare before and after[cite: 16].</li>
+                <li><b>Group Purification Design:</b> Design, demonstrate, and present a multi-step purification sequence for a teacher-prepared dirty water sample[cite: 16].</li>
+            </ol>
+
+            <h4>Experiment Documentation</h4>
+            <div class="photo-frame">
+                <img src="experiment2.jpg" class="photo" alt="Water purification experiment">
+                <p class="caption">Figure 2.1: Sedimentation, filtration, evaporation, condensation, and group water treatment setup.</p>
+            </div>
+
+            <h4>Key Results &amp; Observations</h4>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Subpart</th>
+                        <th>Key Observations &amp; Measurements</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Sedimentation (10 min)</td>
+                        <td>[Observations before/after decanting 100 mL + 3 g dirt]</td>
+                    </tr>
+                    <tr>
+                        <td>Filtration (Cotton)</td>
+                        <td>[Clarity changes; number of passes: ___]</td>
+                    </tr>
+                    <tr>
+                        <td>Evaporation (50 mL + 2 g salt)</td>
+                        <td>[Residue left after full evaporation]</td>
+                    </tr>
+                    <tr>
+                        <td>Condensation (5 min, ice vs. bagged ice)</td>
+                        <td>[Exterior/surface observations on both beakers]</td>
+                    </tr>
+                    <tr>
+                        <td>Group Water Purification Series</td>
+                        <td>[Sequence used and clarity/result on dirty sample]</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4>Analysis &amp; Conclusions</h4>
+            <p><b>Analysis:</b> [Explain why settling, cotton trapping, salt crystallization, and surface condensation occurred, plus factors/errors that affected ideal results.]</p>
+            <p><b>Conclusion:</b> [State main inferences about water purification and practical treatment.]</p>
+        </div>
+
+        <!-- EXPERIMENT 3: PHYSICOCHEMICAL PROPERTIES OF WATER FROM DIFFERENT SOURCES -->
+        <div id="exp3" class="experiment">
+            <div class="exp-header">
+                <h3>Experiment 3: Physicochemical Properties of Water from Different Sources</h3>
+                <div class="exp-meta">
+                    <span><b>Topic:</b> Environmental &amp; Water Quality Chemistry</span>
+                    <span><b>Date Performed:</b> [Date]</span>
+                </div>
+                <p style="margin-top: 12px;"><b>Objective:</b> Relate the physicochemical properties of water samples to environmental conditions and activities at each water source.</p>
+            </div>
+
+            <h4>The Science Behind It</h4>
+            <p>Physicochemical parameters—such as pH, temperature, electrical conductivity (EC), Total Dissolved Solids (TDS), and turbidity/clarity—reflect dissolved ions, organic matter, geological contact, and human or natural inputs. Comparing different sources (such as tap water, well/spring/river water, or bottled/distilled water) shows how surrounding conditions shape water quality.</p>
+
+            <h4>Key Terms</h4>
+            <ul>
+                <li><b>pH:</b> Measure of acidity or alkalinity of a solution on a 0–14 scale (neutral ≈ 7).</li>
+                <li><b>Temperature:</b> Thermal state of the water sample (°C), affecting gas solubility, reaction rates, and sensor readings.</li>
+                <li><b>Conductivity (EC):</b> Ability of water to conduct electric current (µS/cm), closely linked to dissolved ion concentration.</li>
+                <li><b>Total Dissolved Solids (TDS):</b> Combined content of inorganic salts and small amounts of organic matter dissolved in water (ppm or mg/L).</li>
+            </ul>
+
+            <h4>Materials Used</h4>
+            <div class="materials-list">
+                <span class="material-tag">Water Samples (Different Sources)</span>
+                <span class="material-tag">pH Meter / pH Strips</span>
+                <span class="material-tag">TDS / Conductivity Meter</span>
+                <span class="material-tag">Thermometer</span>
+                <span class="material-tag">Beakers / Sample Cups</span>
+                <span class="material-tag">Distilled Water (for rinsing)</span>
+            </div>
+
+            <h4>Our Procedure</h4>
+            <ol>
+                <li>Collect labeled water samples from distinct sources (e.g., tap water, groundwater/well/spring, surface/stream water, or purified/bottled water).</li>
+                <li>Rinse measurement probes or containers with distilled water and the test sample before taking readings.</li>
+                <li>Measure and record the temperature (°C), pH, electrical conductivity (µS/cm), TDS (ppm), and visual appearance/odor of each sample.</li>
+                <li>Repeat readings or verify stability and record environmental observations (weather, nearby land use, source flow) for each site.</li>
+                <li>Clean and store all instruments and dispose of or manage sample waste properly after recording data.</li>
+            </ol>
+
+            <h4>Experiment Documentation</h4>
+            <div class="photo-frame">
+                <img src="experiment3.jpg" class="photo" alt="Physicochemical properties of water testing setup">
+                <p class="caption">Figure 3.1: Physicochemical measurements across water samples from different sources.</p>
+            </div>
+
+            <h4>Key Results &amp; Data</h4>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Water Source</th>
+                        <th>pH</th>
+                        <th>Temp (°C)</th>
+                        <th>Conductivity (µS/cm)</th>
+                        <th>TDS (ppm)</th>
+                        <th>Appearance / Notes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>[Source 1: e.g., Tap Water]</td>
+                        <td>[Value]</td>
+                        <td>[Value]</td>
+                        <td>[Value]</td>
+                        <td>[Value]</td>
+                        <td>[Observations]</td>
+                    </tr>
+                    <tr>
+                        <td>[Source 2: e.g., Well / Spring]</td>
+                        <td>[Value]</td>
+                        <td>[Value]</td>
+                        <td>[Value]</td>
+                        <td>[Value]</td>
+                        <td>[Observations]</td>
+                    </tr>
+                    <tr>
+                        <td>[Source 3: e.g., River / Canal]</td>
+                        <td>[Value]</td>
+                        <td>[Value]</td>
+                        <td>[Value]</td>
+                        <td>[Value]</td>
+                        <td>[Observations]</td>
+                    </tr>
+                    <tr>
+                        <td>[Source 4: e.g., Purified / Bottled]</td>
+                        <td>[Value]</td>
+                        <td>[Value]</td>
+                        <td>[Value]</td>
+                        <td>[Value]</td>
+                        <td>[Observations]</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4>What We Learned</h4>
+            <p>[Explain how differences in pH, conductivity, and TDS reflect mineral dissolution, runoff, treatment, or environmental conditions at each source.]</p>
+
+            <h4>Challenges and Improvements</h4>
+            <p>[Mention any calibration drift, temperature compensation factors, cross-contamination between samples, or sampling delays and how to improve them.]</p>
+        </div>
+    </section>
+
+    <!-- TAKE HOME ACTIVITIES -->
+    <section id="activities">
+        <div class="section-header">
+            <h2 class="section-title">Take-Home Activities</h2>
+            <p class="subtitle">Atmospheric chemistry and nuclear chemistry activities from your lab sheets.</p>
+        </div>
+
+        <div class="card-container" style="grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));">
+            <!-- ACTIVITY 9 IN SHEET: CIGARETTE SMOKING AND AIR POLLUTION -->
+            <div class="card">
+                <h3>Activity 1 (Sheet #9): Cigarette Smoking and Air Pollution</h3>
+                <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 10px;">
+                    <b>Topic:</b> Atmospheric Chemistry | <b>Outcome:</b> Explain the effect of air pollution and cigarette smoking on the environment and humans[cite: 1].
+                </p>
+
+                <h4 style="color: var(--primary); margin-top: 12px; font-size: 15px;">Materials &amp; Safety</h4>
+                <p style="font-size: 14px;">500 mL Erlenmeyer flask, glass tubing, cork, aspirator, cotton, cigarette[cite: 1]. <i>Note: Wear a mask; use fume hood if available; extinguish and dispose of cigarette after 20 minutes and wash glassware immediately to avoid yellowing[cite: 2].</i></p>
+
+                <h4 style="color: var(--primary); margin-top: 12px; font-size: 15px;">Procedure Summary</h4>
+                <p style="font-size: 14px;">Weigh cotton (W<sub>1</sub>), fit inside glass tubing with cork stopper, place lit cigarette inside Erlenmeyer flask with tubing inserted and sealed with cotton at the mouth, observe for 20 minutes, record cotton appearance, and weigh again (W<sub>2</sub>)[cite: 2].</p>
+
+                <h4 style="color: var(--primary); margin-top: 12px; font-size: 15px;">Data &amp; Observations</h4>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Initial Weight (W<sub>1</sub>)</th>
+                            <th>Final Weight (W<sub>2</sub>)</th>
+                            <th>Weight Diff. (W<sub>2</sub> − W<sub>1</sub>)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>[W1]</td>
+                            <td>[W2]</td>
+                            <td>[W2 - W1]</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p style="font-size: 14px;"><b>Cotton &amp; Setup Observations:</b> [Describe color/residue on cotton and inside/outside observations.]</p>
+
+                <h4 style="color: var(--primary); margin-top: 12px; font-size: 15px;">Analysis &amp; Conclusion</h4>
+                <p style="font-size: 14px;">[Relate trapped particulate matter, CO<sub>2</sub>, SO<sub>2</sub>, NO<sub>x</sub>, and VOCs to respiratory/environmental impacts and air quality monitoring, citing real-world scenarios and studies.]</p>
+
+                <div class="photo-frame">
+                    <img src="activity1.jpg" class="photo" alt="Cigarette smoking and air pollution activity photo">
+                </div>
+            </div>
+
+            <!-- ACTIVITY 1 IN SHEET: ALPHA, BETA, GAMMA DECAY AND HALF-LIFE -->
+            <div class="card">
+                <h3>Activity 2 (Sheet #1): Alpha, Beta, Gamma Decay &amp; Half-Life</h3>
+                <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 10px;">
+                    <b>Topic:</b> Nuclear Chemistry | <b>Outcomes:</b> Understand alpha, beta, and gamma decay principles and calculate remaining mass using half-life[cite: 5].
+                </p>
+
+                <h4 style="color: var(--primary); margin-top: 12px; font-size: 15px;">Key Formulas &amp; Decay Types</h4>
+                <p style="font-size: 14px;">
+                    <b>Alpha (α):</b> Emits <sup>4</sup><sub>2</sub>He (Z − 2, A − 4)[cite: 5].<br>
+                    <b>Beta (β):</b> Neutron converts to proton + electron + antineutrino (Z + 1, A unchanged)[cite: 5, 6].<br>
+                    <b>Gamma (γ):</b> Emits high-energy gamma photon (Z and A unchanged; lowers nuclear energy)[cite: 6].<br>
+                    <b>Half-Life Formula:</b> ln(N<sub>0</sub> / N) = kt[cite: 6]
+                </p>
+
+                <h4 style="color: var(--primary); margin-top: 12px; font-size: 15px;">Required Problems (Show Complete Solutions)</h4>
+                <ul style="font-size: 14px; margin-left: 18px;">
+                    <li><b>(a)</b> Radium-226 → Radon-222 via alpha decay: write equation &amp; state Z and A changes[cite: 7]. <i>[Solution]</i></li>
+                    <li><b>(b)</b> Strontium-90 → Yttrium-90 via beta decay: write equation &amp; state Z change[cite: 7]. <i>[Solution]</i></li>
+                    <li><b>(c)</b> Excited Cobalt-60 gamma emission: write equation &amp; explain energy release significance[cite: 7]. <i>[Solution]</i></li>
+                    <li><b>(d)</b> Carbon-14 (t<sub>1/2</sub> = 5,730 yr, N<sub>0</sub> = 100 g): solve for decay constant <i>k</i> first, then find remaining mass at (i) 5,730 yr, (ii) 11,460 yr, (iii) 17,190 yr, and (iv) 2,865 yr[cite: 7]. <i>[Solutions]</i></li>
+                </ul>
+
+                <h4 style="color: var(--primary); margin-top: 12px; font-size: 15px;">Conclusion &amp; Real-World Significance</h4>
+                <p style="font-size: 14px;">[Explain in your own words how you understood radioactive decay, its real-world applications/significance, and APA-cited sources.]</p>
+
+                <div class="photo-frame">
+                    <img src="activity2.jpg" class="photo" alt="Alpha, beta, gamma decay and half-life activity photo">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- OVERALL REFLECTION -->
+    <section id="reflection">
+        <div class="section-header">
+            <h2 class="section-title">Our Overall Reflection</h2>
+            <p class="subtitle">Synthesizing laboratory insights into our engineering journey.</p>
+        </div>
+
+        <div class="reflection-grid">
+            <div class="reflection">
+                <h3>How Our Understanding Grew</h3>
+                <p>[Explain what your group understands now about water chemistry, water purification, water source properties, air pollution, and nuclear decay/half-life.]</p>
+            </div>
+
+            <div class="reflection">
+                <h3>Most Meaningful Activity</h3>
+                <p>[Which activity mattered most and why?]</p>
+            </div>
+
+            <div class="reflection">
+                <h3>Chemistry and Computer Engineering</h3>
+                <p>[Connect water quality, air pollutants, and radiation/decay to embedded sensors, air/water monitoring systems, hardware reliability, and engineering design.]</p>
+            </div>
+
+            <div class="reflection">
+                <h3>Skills We Improved</h3>
+                <p>[Discuss teamwork, lab safety, accurate measurement, quantitative problem solving, and documentation.]</p>
+            </div>
+        </div>
+
+        <div class="section-header" style="margin-top: 55px;">
+            <h2 class="section-title" style="font-size: 24px;">Individual Member Reflections</h2>
+        </div>
+
+        <div class="card-container">
+            <div class="card">
+                <h3>[Member 1]</h3>
+                <p>[What I learned, my contribution, and how I will use it in the future.]</p>
+            </div>
+
+            <div class="card">
+                <h3>[Member 2]</h3>
+                <p>[Write individual reflection.]</p>
+            </div>
+
+            <div class="card">
+                <h3>[Member 3]</h3>
+                <p>[Write individual reflection.]</p>
+            </div>
+
+            <div class="card">
+                <h3>[Member 4]</h3>
+                <p>[Write individual reflection.]</p>
+            </div>
+
+            <div class="card">
+                <h3>[Member 5]</h3>
+                <p>[Write individual reflection.]</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- REFERENCES -->
+    <section id="references">
+        <div class="section-header">
+            <h2 class="section-title">References and AI Disclosure</h2>
+            <p class="subtitle">Academic sources and transparency statement.</p>
+        </div>
+
+        <div class="card">
+            <h3>References (APA 7th Edition)</h3>
+            <p style="padding-left: 24px; text-indent: -24px; margin-bottom: 10px;">
+                Salehi, M. (2022). Global water shortage and potable water safety; today's concern and tomorrow's crisis. <i>Environment International</i>, <i>158</i>, 106936. https://doi.org/10.1016/j.envint.2021.106936[cite: 19]
+            </p>
+            <p style="padding-left: 24px; text-indent: -24px;">
+                [Add additional sources cited for Experiment 3, Activity 9 (Air Pollution), and Activity 1 (Radioactive Decay).]
+            </p>
+
+            <h3 style="margin-top: 26px;">AI Disclosure</h3>
+            <p>[Specify exact AI assistance used, such as formatting, layout structuring, or text editing.]</p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <h2 style="font-size: 20px; margin-bottom: 6px;">CHEM 111L</h2>
+        <p>Chemistry for Engineers Laboratory • Southern Leyte State University</p>
+        <p style="margin-top: 14px; font-size: 13px; color: #64748b;">
+            © 2026 | Group [Number] — BS Computer Engineering
+        </p>
+    </footer>
+
+    <!-- JAVASCRIPT FOR TABS & ACTIVE NAV -->
+    <script>
+        function openExp(evt, expId) {
+            const experiments = document.querySelectorAll('.experiment');
+            experiments.forEach(exp => exp.classList.remove('active'));
+
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            document.getElementById(expId).classList.add('active');
+            evt.currentTarget.classList.add('active');
+        }
+
+        const sections = document.querySelectorAll('section, header');
+        const navLinks = document.querySelectorAll('.nav-links a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 120;
+                if (pageYOffset >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
